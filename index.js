@@ -131,7 +131,7 @@ function GPMFExtract (
           fileReaderByBlocks.terminate('File not compatible');
         }
         buffer.fileStart = offset;
-        if (cancellationToken?.cancelled) {
+        if (cancellationToken && cancellationToken.cancelled) {
           fileReaderByBlocks.terminate('Canceled by user');
         } else {
           mp4boxFile.appendBuffer(buffer);
